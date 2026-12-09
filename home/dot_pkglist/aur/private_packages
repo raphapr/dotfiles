@@ -30,7 +30,6 @@ rofi-power-menu
 simplescreenrecorder
 slack-desktop
 spotify
-stably-orca-bin
 terminus-font-ttf
 volnoti
 xautolock
@@ -39,3 +38,4 @@ xdg-su
 xidlehook
 zoom
 zsa-keymapp-bin
+stably-orca-bin
