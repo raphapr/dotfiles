@@ -7,7 +7,12 @@ agents = true
 worktrees = true
 sessions = false
 
+[columns]
+agents = ["number", "project", "branch", "git", "pr", "where", "status", "time", "title"]
+worktrees = ["number", "project", "worktree", "git", "pr", "mux", "age", "agent"]
+
 [sessions]
+clone_root = "~/repos"
 exclude = ['^scratchpad-journal$','^cliamp$','__worktrees/']
 discovery_command = ["ghq","list","-p"]
 
