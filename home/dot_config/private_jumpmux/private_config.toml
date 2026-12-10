@@ -11,6 +11,9 @@ sessions = false
 agents = ["number", "project", "branch", "git", "pr", "where", "status", "time", "title"]
 worktrees = ["number", "project", "worktree", "git", "pr", "mux", "age", "agent"]
 
+[history]
+exclude = ['/\.orca/bots/', '^commit-gen$']
+
 [sessions]
 clone_root = "~/repos"
 exclude = ['^scratchpad-journal$','^cliamp$','__worktrees/']
