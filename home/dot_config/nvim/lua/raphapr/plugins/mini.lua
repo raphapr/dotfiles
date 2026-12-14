@@ -245,7 +245,12 @@ map("<leader>bd", function()
   MiniBufremove.delete()
 end, "Buffer: Delete")
 -- Must stay a <Cmd> string: :nohlsearch has no effect when run inside a function.
-map("<Esc>", "<Cmd>nohlsearch<Bar>lua MiniNotify.clear()<CR>", "Clear search highlight and notifications")
+-- Also clears multicursors, since <C-l> (their default clear) moves windows here.
+map(
+  "<Esc>",
+  "<Cmd>nohlsearch<Bar>lua MiniNotify.clear(); vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)<CR>",
+  "Clear search highlight, notifications and multicursors"
+)
 
 -------------------------------------- clue -------------------------------------------
 local miniclue = require("mini.clue")
