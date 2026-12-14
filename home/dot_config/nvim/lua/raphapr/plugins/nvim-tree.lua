@@ -27,7 +27,7 @@ end
 
 require("nvim-tree").setup({
   on_attach = on_attach,
-  -- netrw is already disabled in options.lua, so skip hijacking its (missing)
+  -- netrw and the built-in dir browser are already disabled in options.lua, so skip hijacking its (missing)
   -- FileExplorer autocmds. disable_netrw keeps hijack_directories working, so
   -- `nvim .` and `:e dir` open the tree.
   hijack_netrw = false,

@@ -3,24 +3,24 @@ local g = vim.g
 
 -------------------------------------- globals -----------------------------------------
 
--- disable netrw in favor of nvim-tree
+-- disable netrw and the built-in directory browser (0.13) in favor of nvim-tree
 g.loaded_netrw = 1
 g.loaded_netrwPlugin = 1
+g.loaded_nvim_dir_plugin = 1
 
 -------------------------------------- options -----------------------------------------
 
 -- disable mouse
 opt.mouse = ""
 
--- true colors
-opt.termguicolors = true
+-- 'current_line' diagnostics refresh on CursorHold; the default is 4000 ms.
+opt.updatetime = 250
 
 -- window splitting
 opt.splitbelow = true
 opt.splitright = true
 
--- enable syntax highlighting
-opt.background = "dark"
+-- line numbers
 opt.number = true
 opt.relativenumber = true
 
@@ -28,9 +28,7 @@ opt.relativenumber = true
 opt.tabstop = 2
 opt.shiftwidth = 2
 opt.softtabstop = 2
-opt.smarttab = true
 opt.expandtab = true
-opt.autoindent = true
 opt.copyindent = true
 opt.preserveindent = true
 
@@ -63,9 +61,6 @@ vim.filetype.add({
     [".*/templates/NOTES%.txt"] = { helm_template, { priority = 10 } },
   },
 })
-
--- Auto-reload files when changed outside of Neovim
-vim.o.autoread = true
 
 -- undo / backup
 local constants = require("raphapr.config.constants")
