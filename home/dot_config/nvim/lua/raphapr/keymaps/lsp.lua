@@ -16,10 +16,10 @@ function M.setup_keymaps(event)
 
   -- LSP functionality. K, grn, gri, gra, [d and ]d are Neovim defaults.
   vim.keymap.set("n", "[[", function()
-    vim.diagnostic.jump({ count = -1, float = true })
+    vim.diagnostic.jump({ count = -1 })
   end, opts("Go to previous issue"))
   vim.keymap.set("n", "]]", function()
-    vim.diagnostic.jump({ count = 1, float = true })
+    vim.diagnostic.jump({ count = 1 })
   end, opts("Go to next issue"))
   vim.keymap.set("n", "grd", "<cmd>lua vim.lsp.buf.definition() <cr>", opts("Go to definition"))
   vim.keymap.set("n", "grs", U.go_to_definition_split, opts("Go to definition (split)"))

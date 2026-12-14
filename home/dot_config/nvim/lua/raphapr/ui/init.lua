@@ -15,12 +15,12 @@ vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = highlight
 
 -- Neovim does not redraw the tabline when the buffer list changes. Schedule it:
 -- a buffer is still listed while BufDelete runs.
-vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete", "BufWipeout", "BufModifiedSet", "BufFilePost" }, {
-  group = group,
-  callback = vim.schedule_wrap(function()
-    vim.cmd.redrawtabline()
-  end),
-})
+local redraw = vim.schedule_wrap(function()
+  vim.cmd.redrawtabline()
+end)
+vim.api.nvim_create_autocmd({ "BufAdd", "BufDelete", "BufWipeout", "BufFilePost" }, { group = group, callback = redraw })
+-- Neovim 0.13 removed BufModifiedSet in favor of OptionSet on "modified".
+vim.api.nvim_create_autocmd("OptionSet", { group = group, pattern = "modified", callback = redraw })
 
 vim.o.tabline = "%!v:lua.require'raphapr.ui.tabline'.render()"
 vim.o.showtabline = 2
