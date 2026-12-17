@@ -2,7 +2,9 @@ theme = "catppuccin-mocha"
 
 default_scope = "all"
 
+glyphs = "nerd"
 [preview]
+tree = false
 agents = true
 worktrees = true
 sessions = false
