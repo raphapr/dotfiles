@@ -150,6 +150,7 @@ alias p 'sudo pacman'
 alias pacup 'sudo pacman -Syuu'
 alias punlock "sudo rm -rf /var/lib/pacman/db.lck"
 alias mirrors-update 'sudo pacman-mirrors -g'
+alias pi-upgrade 'pi-bolt update --all; and pi-bolt compile'
 
 # }}}
 # save_history     {{{

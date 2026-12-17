@@ -1,0 +1,20 @@
+#!/bin/bash
+# Installs Pi-Bolt with its own installer
+
+set -euo pipefail
+
+readonly PIBOLT="$HOME/.local/bin/pi-bolt"
+
+if [[ ! -x "$HOME/.pi-bolt/pi-bolt-linux-x64.start" ]]; then
+  echo ">> Installing Pi-Bolt..."
+  curl -fsSL https://github.com/opensec-git/Pi-Bolt/releases/latest/download/install.sh |
+    PIBOLT_YES=1 PIBOLT_EXTENSIONS=no PIBOLT_PASEO=no sh
+else
+  echo "Pi-Bolt already installed."
+fi
+
+# Compiling needs the extensions from ~/.pi/agent, which chezmoi does not manage.
+if [[ -f "$HOME/.pi/agent/settings.json" ]] && ! "$PIBOLT" compile --status | grep -q "compiled in"; then
+  echo ">> Compiling Pi extensions into Pi-Bolt (about 2 minutes)..."
+  "$PIBOLT" compile
+fi
