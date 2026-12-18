@@ -1,6 +1,7 @@
 1password
 1password-cli
 auracle-git
+aws-session-manager-plugin
 bluetooth-autoconnect
 claude-code
 downgrade
@@ -14,7 +15,6 @@ green-recorder
 gtk-engines
 gtkhash
 jre
-lib32-flex
 libsoup
 linux-firmware-meta
 maplemono-nf
@@ -30,6 +30,7 @@ rofi-power-menu
 simplescreenrecorder
 slack-desktop
 spotify
+stably-orca-bin
 terminus-font-ttf
 volnoti
 xautolock
@@ -38,4 +39,3 @@ xdg-su
 xidlehook
 zoom
 zsa-keymapp-bin
-stably-orca-bin
